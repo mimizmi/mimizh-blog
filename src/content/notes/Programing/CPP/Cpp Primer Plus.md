@@ -33,4 +33,71 @@ int *pt = &higgens;
 
 
 
-##### 
+##### 返回引用
+
+和传递参数一样，函数的返回值一般也是一个右值，临时值，我们可以通过添加`&`，表示返回引用，即可当作左值，该函数返回值又称为被引用的对象的别名，当然需要注意的是函数内变量的作用域，否则会出现指针悬空的现象。
+
+特殊的是，在此情况下如下可能略显不符合常理的代码块是合法的
+```c++
+//赋值表达式中，左边的子表达式必须标识一个可修改的内存块，
+//函数返回值指向dup的引用，正好满足这一点
+accumulate(dup, five) = four;
+
+//accumulate大致定义功能如下
+free_throws & accumulate(free_throws & target, const free_throws & source);
+
+//若只希望能够通过函数修改，而不是赋值语句对该左值进行修改，则可以加上const
+```
+
+
+##### 对象、继承和引用
+
+继承其中一个特征是，基类的引用可以指向派生类对象，无需进行强制转换，因此可以定义一个接收基类引用作为参数的函数，而在实际调用时传入派生类对象
+
+
+##### 函数重载
+
+函数重载的关键在于参数列表，也称作函数特征标(function signature)。对于同名函数，允许包含不同的参数类型和数目，其中需要注意类型引用与类型本身视为同一特征标，而有无const则视为不同。变量名与顺序则是无关紧要的。
+
+```c++
+void dribble(char * bits);
+void dribble(const char * cbits);
+void dabble(char * bits);
+void drivel(const char * bits);
+```
+
+由于类型引用与类型本身不做区分，而引用参数区分左右值引用，再加上const，变化可以非常复杂，因此还存在以下重载引用参数使用情况，尤其常见于类设计与STL中。
+
+```c++
+void sink(double & r1);       // matches modifiable lvalue
+void sank(const double & r2); // matches modifiable or const lvalue, rvalue
+void sunk(double && r3);      // mathces rvalue
+//本质上rvalue是一个临时值，因此可以理解为不可变
+
+void staff(double & rs);        // matches modifiable lvalue
+void staff(const double & rcs); // matches rvalue, const lvalue
+void stove(double & r1);        // matches modifiable lvalue
+void stove(const double & r2);  // matches const lvalue
+void stove(double && r3);       // matches rvalue
+
+//函数将根据左值、const还是右值进行最佳匹配
+double x = 55.5;
+const double y = 32.0;
+stove(x);              // calls stove(double &)
+stove(y);              // calls stove(const double &)
+stove(x+y);            // calls stove(double &&)
+//如果没有定义函数 stove(double &&)，stove(x+y)将调用函数 stove(const double &)。
+``` 
+
+
+> [!NOTE] 名称修饰
+> C++如何跟踪每一个重载函数呢？它给这些函数指定了秘密身份。使用 C++开发工具中的编辑器编写和编译程序时，C++编译器将执行一些神奇的操作—名称修饰（name decoration）或名称矫正（name mangling），它根据函数原型中指定的形参类型对每个函数名进行加密。请看下述未经修饰的函数原型：
+> 	`long MyFunctionFoo(int, float);`
+> 这种格式对于人类来说很适合；我们知道函数接受两个参数（一个为 int 类型，另一个为 float 类型），并返回一个 long 值。而编译器将名称转换为不太好看的内部表示，来描述该接口，如下所示：
+> 	`?MyFunctionFoo@@YAXH`
+> 对原始名称进行的表面看来无意义的修饰（或矫正，因人而异）将对参数数目和类型进行编码。添加的一组符号随函数特征标而异，而修饰时使用的约定随编译器而异。
+
+
+##### 显示具体化
+
+- 第三代具体化(ISO/ANSI C++标准)

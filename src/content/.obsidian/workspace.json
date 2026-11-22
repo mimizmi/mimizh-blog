@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "notes/Machine Learning/LLMs in Production.md",
+                "file": "notes/Programing/CPP/Cpp Primer Plus.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "LLMs in Production"
+              "title": "Cpp Primer Plus"
             }
           }
         ],
@@ -199,12 +199,14 @@
   },
   "active": "a6fb9ae130e66c82",
   "lastOpenFiles": [
+    "未命名.md",
+    "notes/Programing/CPP/Cpp Primer Plus.md",
+    "notes/Machine Learning/LLMs in Production.md",
     "notes/Machine Learning/assets/LLMs in Production/file-20261110161445138.png",
     "wiki/lang/rust-ownership-cheatsheet.md",
     "wiki/cs/bloom-filter.md",
     "projects/Game Harness In Unity.md",
     "projects/logseq-export.md",
-    "notes/Machine Learning/LLMs in Production.md",
     "notes/Machine Learning/assets/LLMs in Production/file-20261108100144669.png",
     "notes/Machine Learning/assets/LLMs in Production/file-20261107161727686.png",
     "notes/Machine Learning/assets/LLMs in Production",
@@ -220,7 +222,6 @@
     "notes/Distributed System/MIT S6.824/00_Key Value Server.md",
     "Key Value Server.md",
     "home/home.md",
-    "notes/Programing/CPP/Cpp Primer Plus.md",
     "notes/Programing/CPP/assets/Cpp Primer Plus/file-20261104182156602.png",
     "notes/Programing/CPP/assets/Cpp Primer Plus/file-20261104173507752.png",
     "notes/Programing/CPP/assets/Cpp Primer Plus/file-20261104173028648.png",
