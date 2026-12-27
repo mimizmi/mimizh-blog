@@ -442,6 +442,11 @@ Continuous bag of words
 
 
 
+#### Evaluating LLMs
+
+##### ROUGE (Recall-Oriented Understudy for Gisting Evaluation)
+
+
 
 
 

@@ -8,20 +8,6 @@
         "type": "tabs",
         "children": [
           {
-            "id": "221b9a360d9d437a",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "wiki/lang/rust-ownership-cheatsheet.md",
-                "mode": "source",
-                "source": true
-              },
-              "icon": "lucide-file",
-              "title": "rust-ownership-cheatsheet"
-            }
-          },
-          {
             "id": "a6fb9ae130e66c82",
             "type": "leaf",
             "state": {
@@ -29,14 +15,16 @@
               "state": {
                 "file": "notes/Programing/CPP/Cpp Primer Plus.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
               "title": "Cpp Primer Plus"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -199,9 +187,10 @@
   },
   "active": "a6fb9ae130e66c82",
   "lastOpenFiles": [
-    "未命名.md",
-    "notes/Programing/CPP/Cpp Primer Plus.md",
+    "notes/Programing/CPP/assets/Cpp Primer Plus/file-20261227224401549.png",
     "notes/Machine Learning/LLMs in Production.md",
+    "notes/Programing/CPP/Cpp Primer Plus.md",
+    "未命名.md",
     "notes/Machine Learning/assets/LLMs in Production/file-20261110161445138.png",
     "wiki/lang/rust-ownership-cheatsheet.md",
     "wiki/cs/bloom-filter.md",
@@ -243,7 +232,6 @@
     "notes/Programing/Algorithm/二叉搜索树.md",
     "notes/Programing/Algorithm/排序.md",
     "notes/Database/CMU 115-445/01_Buffer Pool Manager.md",
-    "notes/Programing/CSharp In Depth 4ed/Iterator Block.md",
-    "notes/Game Development/Unity/MagicGameHarness/02-Primitives-Deep-Dive.md"
+    "notes/Programing/CSharp In Depth 4ed/Iterator Block.md"
   ]
 }
