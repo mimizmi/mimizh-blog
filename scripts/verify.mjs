@@ -39,4 +39,28 @@ c.check('子集字体文件存在且体积合理', () => {
   }
 });
 
+c.check('内容目录里没有会被 Astro 静默忽略的下划线路径', () => {
+  // Astro 内容集合会忽略任何以 _ 开头的文件或目录（globWithUnderscoresIgnored），
+  // 文件明明在本地却不会出现在站点上，所以在这里提前报错。
+  const roots = ['src/content/notes', 'src/content/projects', 'src/content/wiki'];
+  const hidden = [];
+  const walk = (dir) => {
+    if (!fs.existsSync(dir)) return;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.name.startsWith('.')) continue;
+      const p = path.join(dir, e.name);
+      if (e.name.startsWith('_')) {
+        hidden.push(p);
+        continue;
+      }
+      if (e.isDirectory()) walk(p);
+    }
+  };
+  roots.forEach(walk);
+  assert(
+    hidden.length === 0,
+    `以下路径以 _ 开头，会被 Astro 内容集合忽略：\n      ` + hidden.join('\n      ')
+  );
+});
+
 c.report();

@@ -1,9 +1,10 @@
 ---
+title: MIT S6.824 Schedule
+date: "2026-04-27"
 nolebase:
   gitChangelog: false
   pageProperties: false
 ---
-# _Schedule
 
 [S6.824 Schedule Web](https://pdos.csail.mit.edu/6.824/schedule.html)
 

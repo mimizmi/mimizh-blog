@@ -178,7 +178,29 @@ static const int fingers = 10;
 
 
 
+### 动态内存
 
+#### 定位new运算符
+
+通常使用new关键字负责在堆上寻找一个满足的内存块。但还存在另一种new的使用特性，称为placement new运算符，允许在指定的位置上进行内存分配和使用。
+
+具体既可以包括对非new分配的静态空间进行覆盖，也可以对new分配的堆空间进行覆盖，写法如下
+
+```c++
+char buffer[BUF]; // chunk of memory to placement;
+int main(){
+	double *pd;
+	pd = new (buffer) double[N]; //use buffer array
+	
+	//也可以做对buffer地址的偏移
+	pd = new (buffer + N * sizeof(double)) double[N];
+	
+	//对于非new分配的buffer，不需要使用delete进行收尾
+}
+```
+
+
+### OOP
 
 
 

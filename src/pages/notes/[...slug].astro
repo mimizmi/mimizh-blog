@@ -38,12 +38,12 @@ const sectionColor = getFolderColor(node.segments.join('/'));
 const breadcrumbs = [
   { label: '笔记', href: '/notes/' },
   ...ancestors.map((a, i) => ({
-    label: a.type === 'folder' ? a.name : (a.note?.data.title || ''),
+    label: a.type === 'folder' ? a.name : (a.note?.data.title || a.name),
     href: `/notes/${segments.slice(0, i + 1).join('/')}/`,
   })),
 ];
 
-const pageTitle = isNote ? (node.note?.data.title || '') : node.name;
+const pageTitle = isNote ? (node.note?.data.title || node.name) : node.name;
 
 // For folder listing: collect notes directly in this folder + subfolder info
 let folderChildren: TreeNode[] = [];
@@ -185,7 +185,7 @@ if (isNote && node.note) {
               style={`color:${sectionColor}`}>
               {node.segments.slice(0, -1).join(' / ') || '笔记'}
             </a>
-            <h1 class="doc-title">{noteEntry?.data.title}</h1>
+            <h1 class="doc-title">{noteEntry?.data.title || node.name}</h1>
             {noteEntry?.data.description && <div class="doc-sub">{noteEntry.data.description}</div>}
             <div class="doc-meta">
               <span>{node.resolvedDate || noteEntry?.data.date}</span>
